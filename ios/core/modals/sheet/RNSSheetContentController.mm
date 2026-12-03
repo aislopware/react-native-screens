@@ -72,6 +72,8 @@
 - (std::optional<UIModalPresentationStyle>)resolvedModalPresentationStyle
 {
   switch (_presentationStyle) {
+    case RNSSheetPresentationStyleAutomatic:
+      return UIModalPresentationAutomatic;
     case RNSSheetPresentationStylePageSheet:
 #if TARGET_OS_TV
       return std::nullopt;
