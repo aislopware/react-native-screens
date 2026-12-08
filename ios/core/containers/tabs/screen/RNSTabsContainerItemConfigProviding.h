@@ -30,6 +30,13 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, readonly) BOOL automaticallyActivatesSearch;
 
 @property (nonatomic, readonly) RNSOrientation orientation;
+
+/**
+ * Transition played when this screen becomes the selected tab. Read when the transition starts: the destination
+ * screen's value decides.
+ */
+@property (nonatomic, readonly) RNSTabsScreenAnimation animation;
+
 @property (nonatomic, readonly) BOOL preventNativeSelection;
 /** Whether the screen has rendered what it shows when selected; until then a selection keeps it covered. */
 @property (nonatomic, readonly) BOOL contentReady;

@@ -52,9 +52,11 @@ import TestStackHeaderTitleAppearanceIOS from './test-stack-header-title-appeara
 import TestStackHeaderBarColorsIOS from './test-stack-header-bar-colors-ios';
 import TestStackHeaderContentInsets from './test-stack-header-content-insets-android';
 import TestStackHeaderBackground from './test-stack-header-background-android';
+import TestStackHeaderBackgroundIOS from './test-stack-header-background-ios';
 import TestStackHeaderStatusBarScrim from './test-stack-header-status-bar-scrim-android';
 import TestStackColorScheme from './test-stack-color-scheme';
 import TestStackHeaderHiddenRestore from './test-stack-header-hidden-restore-android';
+import TestStackHostOffsetAndroid from './test-stack-host-offset-android';
 import TestStackLayoutDirection from './test-stack-layout-direction-android';
 import TestStackToolbarMenuState from './test-stack-toolbar-menu-state-android';
 import TestStackToolbarItemsIOS from './test-stack-toolbar-items-ios';
@@ -110,9 +112,11 @@ export { default as TestStackHeaderTitleAppearanceIOS } from './test-stack-heade
 export { default as TestStackHeaderBarColorsIOS } from './test-stack-header-bar-colors-ios';
 export { default as TestStackHeaderContentInsets } from './test-stack-header-content-insets-android';
 export { default as TestStackHeaderBackground } from './test-stack-header-background-android';
+export { default as TestStackHeaderBackgroundIOS } from './test-stack-header-background-ios';
 export { default as TestStackHeaderStatusBarScrim } from './test-stack-header-status-bar-scrim-android';
 export { default as TestStackColorScheme } from './test-stack-color-scheme';
 export { default as TestStackHeaderHiddenRestore } from './test-stack-header-hidden-restore-android';
+export { default as TestStackHostOffsetAndroid } from './test-stack-host-offset-android';
 export { default as TestStackLayoutDirection } from './test-stack-layout-direction-android';
 export { default as TestStackToolbarMenuState } from './test-stack-toolbar-menu-state-android';
 
@@ -171,9 +175,11 @@ const scenarios = {
   TestStackToolbarMenuState,
   TestStackHeaderContentInsets,
   TestStackHeaderBackground,
+  TestStackHeaderBackgroundIOS,
   TestStackHeaderStatusBarScrim,
   TestStackColorScheme,
   TestStackHeaderHiddenRestore,
+  TestStackHostOffsetAndroid,
   TestStackLayoutDirection,
 };
 

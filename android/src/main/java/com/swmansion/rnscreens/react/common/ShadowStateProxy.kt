@@ -25,7 +25,7 @@ internal class ShadowStateProxy(
         frameHeight: Int? = null,
         contentOffsetX: Int? = null,
         contentOffsetY: Int? = null,
-        immediate: Boolean = false,
+        isImmediate: Boolean = false,
     ) {
         val widthInDp = frameWidth?.let { pxToDp(it.toFloat(), density) } ?: lastFrameWidthInDp
         val heightInDp = frameHeight?.let { pxToDp(it.toFloat(), density) } ?: lastFrameHeightInDp
@@ -55,7 +55,7 @@ internal class ShadowStateProxy(
                 putDouble("contentOffsetX", offsetXInDp.toDouble())
                 putDouble("contentOffsetY", offsetYInDp.toDouble())
             }
-        stateWrapper?.updateStateCompat(map, immediate)
+        stateWrapper?.updateStateCompat(map, isImmediate)
     }
 
     companion object {

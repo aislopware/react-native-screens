@@ -45,6 +45,7 @@ export type ButtonAppearance = {
 export type HeaderAppearance = {
   backgroundColor?: ProcessedColorValue | null | undefined;
   shadowColor?: ProcessedColorValue | null | undefined;
+
   titleFontFamily?: string | undefined;
   titleFontSize?: CT.Float | undefined;
   titleFontWeight?: string | undefined;
@@ -79,7 +80,6 @@ export interface NativeProps extends ViewProps {
   title?: string | undefined;
   subtitle?: string | undefined;
   hidden?: CT.WithDefault<boolean, false>;
-  transparent?: CT.WithDefault<boolean, false>;
   backButtonHidden?: CT.WithDefault<boolean, false>;
 
   tintColor?: ColorValue | undefined;

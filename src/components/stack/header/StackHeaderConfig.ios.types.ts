@@ -628,7 +628,8 @@ export interface StackHeaderButtonAppearanceIOS {
 }
 
 /**
- * Fonts and colors of the header text and the header items.
+ * Background of the header, fonts and colors of the header text and the
+ * header items.
  */
 export interface StackHeaderAppearanceIOS {
   /**

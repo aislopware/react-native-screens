@@ -19,6 +19,7 @@ import com.swmansion.rnscreens.core.common.safearea.InsetType
 import com.swmansion.rnscreens.core.common.safearea.OnInterfaceInsetsChangeListener
 import com.swmansion.rnscreens.core.common.safearea.SafeAreaProvider
 import com.swmansion.rnscreens.core.utils.pxToDp
+import com.swmansion.rnscreens.react.common.updateStateCompat
 import java.lang.ref.WeakReference
 
 @SuppressLint("ViewConstructor") // Should never be recreated
@@ -27,8 +28,10 @@ class SafeAreaView(
 ) : ReactViewGroup(reactContext),
     OnApplyWindowInsetsListener,
     ViewTreeObserver.OnPreDrawListener,
-    OnInterfaceInsetsChangeListener {
+    OnInterfaceInsetsChangeListener,
+    SafeAreaProvider {
     private var provider = WeakReference<SafeAreaProvider>(null)
+    private val interfaceInsetsChangeListeners = mutableListOf<OnInterfaceInsetsChangeListener>()
     private var currentInterfaceInsets: EdgeInsets = EdgeInsets.ZERO
     private var currentSystemInsets: EdgeInsets = EdgeInsets.ZERO
     private var needsInsetsUpdate = false
@@ -52,6 +55,10 @@ class SafeAreaView(
 
     override fun onAttachedToWindow() {
         viewTreeObserver.addOnPreDrawListener(this)
+
+        // The initial props are set before the view is attached, so the requests from
+        // the prop setters cause no dispatch of the insets.
+        requestApplyInsets()
 
         val newProvider = findAncestorProvider()
         if (newProvider == null) {
@@ -83,6 +90,7 @@ class SafeAreaView(
 
             requestApplyInsets()
             needsInsetsUpdate = true
+            notifyInterfaceInsetsChangeListeners()
         }
     }
 
@@ -107,7 +115,37 @@ class SafeAreaView(
             if (insetType.containsInterface()) {
                 needsInsetsUpdate = true
             }
+            notifyInterfaceInsetsChangeListeners()
         }
+    }
+
+    override fun addOnInterfaceInsetsChangeListener(listener: OnInterfaceInsetsChangeListener) {
+        interfaceInsetsChangeListeners.add(listener)
+    }
+
+    override fun removeOnInterfaceInsetsChangeListener(listener: OnInterfaceInsetsChangeListener) {
+        interfaceInsetsChangeListeners.remove(listener)
+    }
+
+    override fun getInterfaceInsets(): EdgeInsets {
+        if (!insetType.containsInterface()) {
+            return currentInterfaceInsets
+        }
+
+        val isLeftSelected = (if (isRtl) edges?.end else edges?.start) ?: false
+        val isRightSelected = (if (isRtl) edges?.start else edges?.end) ?: false
+
+        return EdgeInsets(
+            if (isLeftSelected) 0.0f else currentInterfaceInsets.left,
+            if (edges?.top ?: false) 0.0f else currentInterfaceInsets.top,
+            if (isRightSelected) 0.0f else currentInterfaceInsets.right,
+            if (edges?.bottom ?: false) 0.0f else currentInterfaceInsets.bottom,
+        )
+    }
+
+    private fun notifyInterfaceInsetsChangeListeners() {
+        val interfaceInsets = getInterfaceInsets()
+        interfaceInsetsChangeListeners.forEach { it.onInterfaceInsetsChange(interfaceInsets) }
     }
 
     override fun onApplyWindowInsets(
@@ -115,10 +153,12 @@ class SafeAreaView(
         insets: WindowInsetsCompat,
     ): WindowInsetsCompat {
         val newSystemInsets =
-            insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+            EdgeInsets.fromInsets(
+                insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()),
+            )
 
         if (newSystemInsets != currentSystemInsets) {
-            currentSystemInsets = EdgeInsets.fromInsets(newSystemInsets)
+            currentSystemInsets = newSystemInsets
 
             if (insetType.containsSystem()) {
                 needsInsetsUpdate = true
@@ -166,13 +206,11 @@ class SafeAreaView(
         return consumedInsets
     }
 
-    private fun updateInsetsIfNeeded(): Boolean {
+    private fun updateInsetsIfNeeded() {
         if (needsInsetsUpdate) {
             needsInsetsUpdate = false
             updateInsets()
-            return true
         }
-        return false
     }
 
     private fun updateInsets() {
@@ -197,7 +235,7 @@ class SafeAreaView(
             newState.putMap("insets", insets)
             newState.putBoolean("isRTL", isRtl)
 
-            stateWrapper.updateState(newState)
+            stateWrapper.updateStateCompat(newState, immediate = true)
         }
     }
 
@@ -221,6 +259,7 @@ class SafeAreaView(
         // immediately after requestApplyInsets. We just set the flag to true to make sure the
         // update is eventually executed.
         needsInsetsUpdate = true
+        notifyInterfaceInsetsChangeListeners()
     }
 
     fun setInsetType(insetType: InsetType) {
@@ -231,14 +270,12 @@ class SafeAreaView(
         // immediately after requestApplyInsets. We just set the flag to true to make sure the
         // update is eventually executed, even if we set insetType to `INTERFACE`.
         needsInsetsUpdate = true
+        notifyInterfaceInsetsChangeListeners()
     }
 
     override fun onPreDraw(): Boolean {
-        val didUpdate = updateInsetsIfNeeded()
-        if (didUpdate) {
-            requestLayout()
-        }
-        return !didUpdate
+        updateInsetsIfNeeded()
+        return true
     }
 
     companion object {
