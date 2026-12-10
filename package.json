@@ -1,6 +1,6 @@
 {
   "name": "react-native-screens",
-  "version": "5.0.0-oni.62",
+  "version": "5.0.0-oni.63",
   "description": "Native navigation primitives for your React Native app.",
   "scripts": {
     "submodules": "yarn submodules:react-navigation && yarn submodules:testing",
@@ -269,6 +269,6 @@
   },
   "packageManager": "yarn@4.1.1",
   "oniFork": {
-    "upstreamCommit": "a3d0629b29592bd7574f049a7e56b6a39e2d9fa8"
+    "upstreamCommit": "56c3832181df3d5209ddcc2223ba0bc0e515a0ca"
   }
 }
