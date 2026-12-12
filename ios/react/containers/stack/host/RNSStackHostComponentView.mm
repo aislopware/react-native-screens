@@ -56,12 +56,6 @@ namespace react = facebook::react;
   RNSLogD(@"[RNScreens] StackHost [%ld] attached to window", self.tag);
   // In headless mode the host does not show the stack itself.
   if (_headlessModeEnabled) {
-    if (self.window != nil) {
-      RNSLogE(
-          @"[RNScreens] Stack.Host is rendered in a Split.Column or a Split.Inspector, but it is not its direct and "
-          @"only child, so the stack is not shown. Set disableStackIntegration on the column or the inspector to "
-          @"nest the stack as plain content.");
-    }
     return;
   }
   if (self.window != nil && _stackNavigationController.parentViewController == nil) {

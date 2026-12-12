@@ -6,9 +6,10 @@ import React from 'react';
  *
  * `Split.Column` and `Split.Inspector` provide `true`, unless they have
  * `disableStackIntegration`.
- * Components that render their children in a native container of their own
- * reset it to `false`: `Stack.Screen`, `Tabs.Host`, the sheets, contained modals
- * and full-screen modals.
+ * `Stack.Host` provides to its screens whether it is integrated with the
+ * column or inspector. Components that render their children in a native
+ * container of their own reset it to `false`: `Stack.Screen`, `Tabs.Host`,
+ * the sheets, contained modals and full-screen modals.
  */
 const SplitColumnMarkerContext = React.createContext<boolean>(false);
 
